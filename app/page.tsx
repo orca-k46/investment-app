@@ -1,101 +1,69 @@
-import Image from "next/image";
+import { SearchBar } from '@/components/search-bar';
+
+const EXAMPLE_STOCKS = [
+  { symbol: '7203.T', name: 'トヨタ自動車', market: '東証', change: '+0.8%' },
+  { symbol: '9984.T', name: 'ソフトバンクG', market: '東証', change: '-1.2%' },
+  { symbol: '6758.T', name: 'ソニーグループ', market: '東証', change: '+1.5%' },
+  { symbol: '8306.T', name: '三菱UFJ FG', market: '東証', change: '+0.3%' },
+  { symbol: 'AAPL', name: 'Apple', market: 'NASDAQ', change: '-1.1%' },
+  { symbol: 'NVDA', name: 'NVIDIA', market: 'NASDAQ', change: '+3.2%' },
+  { symbol: 'MSFT', name: 'Microsoft', market: 'NASDAQ', change: '+0.6%' },
+  { symbol: 'TSLA', name: 'Tesla', market: 'NASDAQ', change: '-2.4%' },
+];
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="space-y-16">
+      {/* Hero */}
+      <div className="text-center space-y-6 py-16">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-medium mb-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+          リアルタイム株価 × AI分析
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight bg-gradient-to-b from-foreground to-foreground/60 bg-clip-text text-transparent">
+          株式投資アドバイザー
+        </h1>
+        <p className="text-muted-foreground text-base max-w-md mx-auto leading-relaxed">
+          日本株・米国株のリアルタイム株価データをAIが分析し、<br />
+          投資判断をお届けします
+        </p>
+        <div className="flex justify-center pt-2">
+          <SearchBar />
+        </div>
+      </div>
+
+      {/* Stock Grid */}
+      <div>
+        <div className="flex items-center gap-3 mb-4">
+          <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">
+            注目銘柄
+          </span>
+          <div className="h-px flex-1 bg-border" />
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {EXAMPLE_STOCKS.map((stock) => {
+            const isPositive = stock.change.startsWith('+');
+            return (
+              <a
+                key={stock.symbol}
+                href={`/stock/${encodeURIComponent(stock.symbol)}`}
+                className="glass rounded-xl p-4 hover:bg-white/5 transition-all duration-200 group"
+              >
+                <div className="flex items-start justify-between mb-2">
+                  <span className="font-mono text-sm font-bold text-foreground group-hover:text-primary transition-colors">
+                    {stock.symbol}
+                  </span>
+                  <span className={`text-xs font-semibold ${isPositive ? 'text-emerald-400' : 'text-red-400'}`}>
+                    {stock.change}
+                  </span>
+                </div>
+                <div className="text-sm text-muted-foreground truncate">{stock.name}</div>
+                <div className="text-xs text-muted-foreground/60 mt-1">{stock.market}</div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }
