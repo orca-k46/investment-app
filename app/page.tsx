@@ -1,4 +1,5 @@
 import { SearchBar } from '@/components/search-bar';
+import { Recommendations } from '@/components/recommendations';
 
 const EXAMPLE_STOCKS = [
   { symbol: '7203.T', name: 'トヨタ自動車', market: '東証', change: '+0.8%' },
@@ -31,6 +32,9 @@ export default function Home() {
           <SearchBar />
         </div>
       </div>
+
+      {/* Recommendations */}
+      <Recommendations />
 
       {/* Stock Grid */}
       <div>
